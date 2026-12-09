@@ -1,7 +1,6 @@
 """
-🌐 Open Source Project - Tele-Userbot (Note : this is bot ready code means you can import token and start second client for bot)
-👨‍💻 Developer: Gagan
-📂 Repo: https://github.com/devgaganin/tele-userbot
+PEGASUS - Telegram userbot based on devgaganin/tele-userbot
+📂 Upstream: https://github.com/devgaganin/tele-userbot
 📜 License: MIT
 
 Built with ❤️ for the Telegram community.
@@ -67,14 +66,14 @@ from pyrogram.raw.functions.phone import CreateGroupCall
 from config import API_ID, API_HASH, SESSION_STRING, UNPLASH_API as api_key
 
 if not API_ID or not API_HASH or not SESSION_STRING:
-    print("One of the required config values is missing: API_ID, API_HASH, or SESSION_STRING")
-    sys.exit()
+    print("Pegasus requires API_ID, API_HASH, and SESSION_STRING environment variables.")
+    sys.exit(1)
 
 if not api_key:
     print("You can't use the .img command since the Unsplash API key is not provided in config")
 
 app = Client(
-    "ultra_userbot",
+    "pegasus_userbot",
     api_id=API_ID,
     api_hash=API_HASH,
     session_string=SESSION_STRING,
@@ -390,7 +389,7 @@ HELP_CATEGORIES = {
 - `.reloadaddons` - Reload all addons"""
 }
 
-MAIN_HELP = """**🚀 ULTRA USERBOT - PRO EDITION 🚀**
+MAIN_HELP = """**🚀 PEGASUS USERBOT 🚀**
 
 **📋 Available Categories:**
 • `admin` - Administration commands
@@ -696,7 +695,7 @@ async def ping_command(client: Client, message: Message):
 @app.on_message(filters.command("alive", prefixes=".") & filters.me)
 async def alive_command(client: Client, message: Message):
     uptime = datetime.now() - client.start_time if hasattr(client, 'start_time') else "Unknown"
-    await message.edit_text(f"**🚀 ULTRA USERBOT IS ALIVE!**\n⏱️ Uptime: {uptime}")
+    await message.edit_text(f"**🚀 PEGASUS IS ALIVE!**\n⏱️ Uptime: {uptime}")
 
 @app.on_message(filters.command("id", prefixes=".") & filters.me)
 async def id_command(client: Client, message: Message):
@@ -4397,7 +4396,7 @@ async def start_vc_command(client: Client, message: Message):
 async def start_command(client: Client, message: Message):
     client.start_time = datetime.now()
     await message.reply_text(
-        "🚀 **ULTRA USERBOT STARTED!** 🚀\n\n"
+        "🚀 **PEGASUS STARTED!** 🚀\n\n"
         "Use `.help` to see all available commands.\n"
         "This is a PRO edition with maximum features!\n\n"
         "**Features Include:**\n"

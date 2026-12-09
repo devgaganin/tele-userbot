@@ -1,14 +1,14 @@
-# tele-userbot
+# PEGASUS
 
 <div align="center">
   
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 [![Pyrogram](https://img.shields.io/badge/Pyrogram-2.0+-green.svg)](https://pyrogram.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-@devgaganin-blue.svg)](https://t.me/team_spy_pro)
 
-**A powerful, feature-rich Telegram userbot with versatile commands for automation, media management, and enhanced Telegram experience.**
-**✨ Note: this code is bot ready code means you can run userbot as well use second client for bot for callbacks and functions ✨**
+**Pegasus is a personal Telegram userbot based on [devgaganin/tele-userbot](https://github.com/devgaganin/tele-userbot).**
+
+It includes commands for automation, media management, group administration, and personal utilities. Use it only with an account and chats you are authorized to manage, and follow Telegram's Terms of Service.
 
 </div>
 
@@ -246,18 +246,25 @@
    pip3 install -r requirements.txt
    ```
 
-3. **Configure the bot**
-   
-   Edit `config.py` with your credentials:
-   ```python
-   # Telegram API Configuration
-   API_ID = "your_api_id"
-   API_HASH = "your_api_hash"
-   SESSION_STRING = "your_session_string"
-   
-   # Optional: Unsplash API Key
-   UNSPLASH_KEY = "your_unsplash_key"
+3. **Configure Pegasus**
+
+   Get your Telegram API credentials from [my.telegram.org](https://my.telegram.org/), then set these environment variables. Keep your session string private and never commit credentials to the repository.
+
+   PowerShell:
+   ```powershell
+   $env:API_ID = "your_api_id"
+   $env:API_HASH = "your_api_hash"
+   $env:SESSION_STRING = "your_session_string"
    ```
+
+   macOS/Linux:
+   ```bash
+   export API_ID="your_api_id"
+   export API_HASH="your_api_hash"
+   export SESSION_STRING="your_session_string"
+   ```
+
+   `UNSPLASH_KEY` is optional and enables the `.img` command.
 
 4. **Run the bot**
    ```bash
@@ -408,9 +415,16 @@
 
 ### Getting Session String
 
-You can get your session string using various methods:
-- [Pyrogram Session String Generator](https://replit.com/@SpEcHiDe/GenerateStringSession)
-- [Telegram Web Session](https://my.telegram.org/auth)
+Generate the session string locally so it is not exposed to a third-party service. After installing the dependencies, run this Python snippet and follow the Telegram login prompts:
+
+```python
+from pyrogram import Client
+
+with Client("pegasus_session", api_id=12345, api_hash="your_api_hash", in_memory=True) as client:
+    print(client.export_session_string())
+```
+
+Replace the API values with your credentials, then store the printed session string in the `SESSION_STRING` environment variable. Treat it like your Telegram password.
 
 ## 📖 Usage
 
@@ -437,7 +451,7 @@ You can get your session string using various methods:
 ## 🔧 Configuration
 
 ### Environment Variables
-Create a `config.py` file with the following variables:
+Set these environment variables before starting Pegasus:
 
 | Variable | Description | Required |
 |----------|-------------|----------|
@@ -455,7 +469,7 @@ Create a `config.py` file with the following variables:
 ## 🏗️ Project Structure
 
 ```
-tele-userbot/
+pegasus/
 ├── main.py              # Single file containing all bot functionality
 ├── config.py            # Configuration file
 ├── requirements.txt     # Python dependencies
@@ -527,7 +541,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🔗 Links
 
 - **Developer**: [@devgaganin](https://github.com/devgaganin)
-- **Telegram**: [@team_spy_pro](https://t.me/team_spy_pro)
+- **Upstream project**: [devgaganin/tele-userbot](https://github.com/devgaganin/tele-userbot)
 - **Issues**: [Report Issues](https://github.com/devgaganin/tele-userbot/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/devgaganin/tele-userbot/discussions)
 
@@ -544,8 +558,8 @@ If you find this project helpful, please:
 
 <div align="center">
 
-**Made with ❤️ by [devgaganin](https://github.com/devgaganin)**
+**Pegasus is based on [devgaganin/tele-userbot](https://github.com/devgaganin/tele-userbot).**
 
-**[⬆ Back to Top](#-tele-userbot---pro-edition)**
+**[⬆ Back to Top](#pegasus)**
 
 </div>
